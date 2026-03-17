@@ -2,11 +2,204 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>GitHub Pages 测试页</title>
-    <style>body {text-align: center; margin-top: 50px;}</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一分机场 - 订阅计划</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0665d0',
+                        secondary: '#e5f1ff',
+                        textMain: '#1f2937',
+                        textSub: '#6b7280',
+                    },
+                    fontFamily: {
+                        sans: ['Nunito Sans', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .plan-card {
+                @apply bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden transition-all hover:shadow-md;
+            }
+            .plan-header {
+                @apply p-4 border-b border-gray-100 bg-gray-50;
+            }
+            .plan-body {
+                @apply p-4 space-y-3;
+            }
+            .feature-item {
+                @apply flex items-start gap-2 text-sm text-textMain;
+            }
+            .btn-subscribe {
+                @apply w-full bg-primary text-white py-2 rounded text-sm hover:bg-primary/90 transition-colors;
+            }
+        }
+    </style>
 </head>
-<body>
-    <h1>我的 GitHub 静态网页</h1>
-    <p>部署成功！</p>
+<body class="bg-gray-50 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-primary text-white py-3 px-4 flex justify-between items-center">
+        <div class="text-lg font-bold">一分机场</div>
+        <div class="flex items-center gap-3">
+            <i class="fa fa-sun-o text-white"></i>
+            <i class="fa fa-bell text-white"></i>
+            
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="max-w-6xl mx-auto px-4 py-6">
+        <h1 class="text-2xl font-bold text-textMain mb-6">选择最适合您的计划</h1>
+        
+        <!-- 标签切换 -->
+        <div class="flex gap-2 mb-6">
+            <button class="px-4 py-1 rounded-full bg-primary text-white text-sm">全部</button>
+            <button class="px-4 py-1 rounded-full bg-gray-200 text-textSub text-sm">按周期</button>
+            <button class="px-4 py-1 rounded-full bg-gray-200 text-textSub text-sm">按流量</button>
+        </div>
+
+        <!-- 套餐网格 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 100G套餐 -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="text-textSub text-sm">100G套餐</div>
+                    <div class="text-2xl font-bold text-textMain">¥ 2.00 <span class="text-sm font-normal text-textSub">月付</span></div>
+                </div>
+                <div class="plan-body">
+                    <div class="feature-item"><i class="fa fa-bolt text-orange-500 mt-1"></i><span>提供三网高质量线路</span></div>
+                    <div class="feature-item"><i class="fa fa-rocket text-red-500 mt-1"></i><span>线路带宽最高速度20000Mbps</span></div>
+                    <div class="feature-item"><i class="fa fa-lock text-yellow-500 mt-1"></i><span>全线路安全加密,保护隐私安全!</span></div>
+                    <div class="feature-item"><i class="fa fa-database text-purple-500 mt-1"></i><span>每月流量100GB,每30天自动重置流量!</span></div>
+                    <div class="feature-item"><i class="fa fa-user text-blue-500 mt-1"></i><span>个人使用,解锁Netflix,OpenAI,bilibili</span></div>
+                    <div class="feature-item"><i class="fa fa-ban text-pink-500 mt-1"></i><span>不允许滥用分享,每日最大套餐20%的使用量,超过需等凌晨0点恢复使用</span></div>
+                    <div class="feature-item"><i class="fa fa-laptop text-teal-500 mt-1"></i><span>允许15个设备同时在线使用,超过设备数量需访问官网重新导入订阅使用</span></div>
+                    <div class="feature-item"><i class="fa fa-telegram text-cyan-500 mt-1"></i><span>Telegram群组 一分问题解决群</span></div>
+                    <a href="https://webget.yfjc.xyz/#/register?code=EcY9kFOX" target="_blank" class="btn-subscribe mt-4 inline-block text-center">立即订阅</a>
+                </div>
+            </div>
+
+            <!-- 1000G套餐 -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="text-textSub text-sm">1000G套餐</div>
+                    <div class="text-2xl font-bold text-textMain">¥ 6.00 <span class="text-sm font-normal text-textSub">月付</span></div>
+                </div>
+                <div class="plan-body">
+                    <div class="feature-item"><i class="fa fa-bolt text-orange-500 mt-1"></i><span>提供三网高质量线路</span></div>
+                    <div class="feature-item"><i class="fa fa-rocket text-red-500 mt-1"></i><span>线路带宽最高速度20000Mbps</span></div>
+                    <div class="feature-item"><i class="fa fa-lock text-yellow-500 mt-1"></i><span>全线路安全加密,保护隐私安全!</span></div>
+                    <div class="feature-item"><i class="fa fa-database text-purple-500 mt-1"></i><span>每月流量1000GB,每30天自动重置流量!</span></div>
+                    <div class="feature-item"><i class="fa fa-user text-blue-500 mt-1"></i><span>个人使用,解锁Netflix,OpenAI,bilibili</span></div>
+                    <div class="feature-item"><i class="fa fa-ban text-pink-500 mt-1"></i><span>不允许滥用分享,每日最大套餐20%的使用量,超过需等凌晨0点恢复使用</span></div>
+                    <div class="feature-item"><i class="fa fa-laptop text-teal-500 mt-1"></i><span>允许15个设备同时在线使用,超过设备数量需访问官网重新导入订阅使用</span></div>
+                    <div class="feature-item"><i class="fa fa-telegram text-cyan-500 mt-1"></i><span>Telegram群组 一分问题解决群</span></div>
+                    <a href="https://webget.yfjc.xyz/#/register?code=EcY9kFOX" target="_blank" class="btn-subscribe mt-4 inline-block text-center">立即订阅</a>
+                </div>
+            </div>
+
+            <!-- 5000G套餐 -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="text-textSub text-sm">5000G套餐</div>
+                    <div class="text-2xl font-bold text-textMain">¥ 18.00 <span class="text-sm font-normal text-textSub">月付</span></div>
+                </div>
+                <div class="plan-body">
+                    <div class="feature-item"><i class="fa fa-bolt text-orange-500 mt-1"></i><span>提供三网高质量线路</span></div>
+                    <div class="feature-item"><i class="fa fa-rocket text-red-500 mt-1"></i><span>线路带宽最高速度20000Mbps</span></div>
+                    <div class="feature-item"><i class="fa fa-lock text-yellow-500 mt-1"></i><span>全线路安全加密,保护隐私安全!</span></div>
+                    <div class="feature-item"><i class="fa fa-database text-purple-500 mt-1"></i><span>每月流量5000GB,每30天自动重置流量!</span></div>
+                    <div class="feature-item"><i class="fa fa-user text-blue-500 mt-1"></i><span>个人使用,解锁Netflix,OpenAI,bilibili</span></div>
+                    <div class="feature-item"><i class="fa fa-ban text-pink-500 mt-1"></i><span>不允许滥用分享,每日最大套餐20%的使用量,超过需等凌晨0点恢复使用</span></div>
+                    <div class="feature-item"><i class="fa fa-laptop text-teal-500 mt-1"></i><span>允许20个设备同时在线使用,超过设备数量需访问官网重新导入订阅使用</span></div>
+                    <div class="feature-item"><i class="fa fa-telegram text-cyan-500 mt-1"></i><span>Telegram群组 一分问题解决群</span></div>
+                    <a href="https://webget.yfjc.xyz/#/register?code=EcY9kFOX" target="_blank" class="btn-subscribe mt-4 inline-block text-center">立即订阅</a>
+                </div>
+            </div>
+
+            <!-- 10000G套餐 -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="text-textSub text-sm">10000G套餐</div>
+                    <div class="text-2xl font-bold text-textMain">¥ 35.00 <span class="text-sm font-normal text-textSub">月付</span></div>
+                </div>
+                <div class="plan-body">
+                    <div class="feature-item"><i class="fa fa-bolt text-orange-500 mt-1"></i><span>提供三网高质量线路</span></div>
+                    <div class="feature-item"><i class="fa fa-rocket text-red-500 mt-1"></i><span>线路带宽最高速度20000Mbps</span></div>
+                    <div class="feature-item"><i class="fa fa-lock text-yellow-500 mt-1"></i><span>全线路安全加密,保护隐私安全!</span></div>
+                    <div class="feature-item"><i class="fa fa-database text-purple-500 mt-1"></i><span>每月流量10000GB,每30天自动重置流量!</span></div>
+                    <div class="feature-item"><i class="fa fa-user text-blue-500 mt-1"></i><span>个人使用,解锁Netflix,OpenAI,bilibili</span></div>
+                    <div class="feature-item"><i class="fa fa-ban text-pink-500 mt-1"></i><span>不允许滥用分享,每日最大套餐20%的使用量,超过需等凌晨0点恢复使用</span></div>
+                    <div class="feature-item"><i class="fa fa-laptop text-teal-500 mt-1"></i><span>允许20个设备同时在线使用,超过设备数量需访问官网重新导入订阅使用</span></div>
+                    <div class="feature-item"><i class="fa fa-telegram text-cyan-500 mt-1"></i><span>Telegram群组 一分问题解决群</span></div>
+                    <a href="https://webget.yfjc.xyz/#/register?code=EcY9kFOX" target="_blank" class="btn-subscribe mt-4 inline-block text-center">立即订阅</a>
+                </div>
+            </div>
+
+            <!-- 100G不限时 -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="text-textSub text-sm">100G不限时</div>
+                    <div class="text-2xl font-bold text-textMain">¥ 11.88 <span class="text-sm font-normal text-textSub">一次性</span></div>
+                </div>
+                <div class="plan-body">
+                    <div class="feature-item"><i class="fa fa-bolt text-orange-500 mt-1"></i><span>提供三网高质量线路</span></div>
+                    <div class="feature-item"><i class="fa fa-rocket text-red-500 mt-1"></i><span>线路带宽最高速度20000Mbps</span></div>
+                    <div class="feature-item"><i class="fa fa-lock text-yellow-500 mt-1"></i><span>全线路安全加密,保护隐私安全!</span></div>
+                    <div class="feature-item"><i class="fa fa-database text-purple-500 mt-1"></i><span>流量 100GB 不限时</span></div>
+                    <div class="feature-item"><i class="fa fa-user text-blue-500 mt-1"></i><span>个人使用,解锁Netflix,OpenAI,bilibili</span></div>
+                    <div class="feature-item"><i class="fa fa-ban text-pink-500 mt-1"></i><span>不允许滥用分享,每日最大套餐20%的使用量,超过需等凌晨0点恢复使用</span></div>
+                    <div class="feature-item"><i class="fa fa-laptop text-teal-500 mt-1"></i><span>允许10个设备同时在线使用,超过设备数量需访问官网重新导入订阅使用</span></div>
+                    <div class="feature-item"><i class="fa fa-telegram text-cyan-500 mt-1"></i><span>Telegram群组 一分问题解决群</span></div>
+                    <a href="https://webget.yfjc.xyz/#/register?code=EcY9kFOX" target="_blank" class="btn-subscribe mt-4 inline-block text-center">立即订阅</a>
+                </div>
+            </div>
+
+            <!-- 1000G不限时 -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="text-textSub text-sm">1000G不限时</div>
+                    <div class="text-2xl font-bold text-textMain">¥ 19.88 <span class="text-sm font-normal text-textSub">一次性</span></div>
+                </div>
+                <div class="plan-body">
+                    <div class="feature-item"><i class="fa fa-bolt text-orange-500 mt-1"></i><span>提供三网高质量线路</span></div>
+                    <div class="feature-item"><i class="fa fa-rocket text-red-500 mt-1"></i><span>线路带宽最高速度20000Mbps</span></div>
+                    <div class="feature-item"><i class="fa fa-lock text-yellow-500 mt-1"></i><span>全线路安全加密,保护隐私安全!</span></div>
+                    <div class="feature-item"><i class="fa fa-database text-purple-500 mt-1"></i><span>流量 1000GB 不限时</span></div>
+                    <div class="feature-item"><i class="fa fa-user text-blue-500 mt-1"></i><span>个人使用,解锁Netflix,OpenAI,bilibili</span></div>
+                    <div class="feature-item"><i class="fa fa-ban text-pink-500 mt-1"></i><span>不允许滥用分享,每日最大套餐20%的使用量,超过需等凌晨0点恢复使用</span></div>
+                    <div class="feature-item"><i class="fa fa-laptop text-teal-500 mt-1"></i><span>允许15个设备同时在线使用,超过设备数量需访问官网重新导入订阅使用</span></div>
+                    <div class="feature-item"><i class="fa fa-telegram text-cyan-500 mt-1"></i><span>Telegram群组 一分问题解决群</span></div>
+                    <a href="https://webget.yfjc.xyz/#/register?code=EcY9kFOX" target="_blank" class="btn-subscribe mt-4 inline-block text-center">立即订阅</a>
+                </div>
+            </div>
+
+            <!-- 5000G不限时 -->
+            <div class="plan-card md:col-span-2 lg:col-span-1">
+                <div class="plan-header">
+                    <div class="text-textSub text-sm">5000G不限时</div>
+                    <div class="text-2xl font-bold text-textMain">¥ 59.88 <span class="text-sm font-normal text-textSub">一次性</span></div>
+                </div>
+                <div class="plan-body">
+                    <div class="feature-item"><i class="fa fa-bolt text-orange-500 mt-1"></i><span>提供三网高质量线路</span></div>
+                    <div class="feature-item"><i class="fa fa-rocket text-red-500 mt-1"></i><span>线路带宽最高速度20000Mbps</span></div>
+                    <div class="feature-item"><i class="fa fa-lock text-yellow-500 mt-1"></i><span>全线路安全加密,保护隐私安全!</span></div>
+                    <div class="feature-item"><i class="fa fa-database text-purple-500 mt-1"></i><span>流量 5000GB 不限时</span></div>
+                    <div class="feature-item"><i class="fa fa-user text-blue-500 mt-1"></i><span>个人使用,解锁Netflix,OpenAI,bilibili</span></div>
+                    <div class="feature-item"><i class="fa fa-ban text-pink-500 mt-1"></i><span>不允许滥用分享,每日最大套餐20%的使用量,超过需等凌晨0点恢复使用</span></div>
+                    <div class="feature-item"><i class="fa fa-laptop text-teal-500 mt-1"></i><span>允许20个设备同时在线使用,超过设备数量需访问官网重新导入订阅使用</span></div>
+                    <div class="feature-item"><i class="fa fa-telegram text-cyan-500 mt-1"></i><span>Telegram群组 一分问题解决群</span></div>
+                    <a href="https://webget.yfjc.xyz/#/register?code=EcY9kFOX" target="_blank" class="btn-subscribe mt-4 inline-block text-center">立即订阅</a>
+                </div>
+            </div>
+        </div>
+    </main>
 </body>
 </html>
